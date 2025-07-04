@@ -8,3 +8,13 @@ def load_panda_metadata():
     """
     # Simulate 2100 test slides as per spec
     # benign (0): 400, isup1: 350, isup2: 400, isup3: 350, isup4: 300, isup5: 300
+    
+    counts = {
+        0: 400,
+        1: 350,
+        2: 400,
+        3: 350,
+        4: 300,
+        5: 300
+    }
+    

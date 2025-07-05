@@ -18,3 +18,13 @@ def load_panda_metadata():
         5: 300
     }
     
+    data = []
+    sites = ['rumc', 'karo']
+    
+    slide_id_counter = 0
+    
+    for grade, count in counts.items():
+        for _ in range(count):
+            slide_id = f"slide_{slide_id_counter:04d}"
+            site = np.random.choice(sites)
+            patient_id = f"patient_{slide_id_counter:04d}" # Simplified: 1 slide per patient for this sim

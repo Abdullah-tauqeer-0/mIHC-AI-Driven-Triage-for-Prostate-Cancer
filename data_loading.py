@@ -28,3 +28,13 @@ def load_panda_metadata():
             slide_id = f"slide_{slide_id_counter:04d}"
             site = np.random.choice(sites)
             patient_id = f"patient_{slide_id_counter:04d}" # Simplified: 1 slide per patient for this sim
+            
+            data.append({
+                'slide_id': slide_id,
+                'site': site,
+                'patient_id': patient_id,
+                'isup_grade': grade
+            })
+            slide_id_counter += 1
+            
+    df = pd.DataFrame(data)

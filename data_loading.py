@@ -38,3 +38,12 @@ def load_panda_metadata():
             slide_id_counter += 1
             
     df = pd.DataFrame(data)
+    return df
+
+def get_test_split(df):
+    """
+    Returns the fixed test set. 
+    In this simulation, we treat the entire generated dataframe as the test set 
+    since we are focusing on the triage logic.
+    """
+    return df.copy()

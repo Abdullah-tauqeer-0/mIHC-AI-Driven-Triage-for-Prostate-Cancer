@@ -18,3 +18,13 @@ def run_model_on_slide(patches):
         risk_clin_sig: float (sum of probs[2:])
     """
     # Simulate predictions based on... well we don't have the image.
+    # We will generate random probabilities here. 
+    # NOTE: In the full pipeline, we might want to bias this based on the TRUE label 
+    # if we want realistic metrics, but this function signature doesn't take the label.
+    # The simulation logic in main.py might need to inject "realistic" predictions 
+    # or we handle it here by assuming 'patches' might carry hidden info in this sim.
+    
+    # For pure code structure, we return random valid probs.
+    logits = np.random.randn(6)
+    probs = np.exp(logits) / np.sum(np.exp(logits))
+    

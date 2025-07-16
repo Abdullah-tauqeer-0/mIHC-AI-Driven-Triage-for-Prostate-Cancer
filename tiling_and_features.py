@@ -28,3 +28,6 @@ def run_model_on_slide(patches):
     logits = np.random.randn(6)
     probs = np.exp(logits) / np.sum(np.exp(logits))
     
+    risk_clin_sig = np.sum(probs[2:])
+    
+    return probs, risk_clin_sig

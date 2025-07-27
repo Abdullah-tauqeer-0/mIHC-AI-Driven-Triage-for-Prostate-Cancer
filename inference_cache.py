@@ -28,3 +28,13 @@ def compute_and_cache_test_outputs(test_df):
         
         probs = np.exp(logits) / np.sum(np.exp(logits))
         risk_clin_sig = np.sum(probs[2:])
+        pred_isup = np.argmax(probs)
+        
+        results.append({
+            'slide_id': row['slide_id'],
+            'true_isup': true_grade,
+            'pred_isup': pred_isup,
+            'risk_clin_sig': risk_clin_sig,
+            'prob_0': probs[0], 'prob_1': probs[1], 'prob_2': probs[2],
+            'prob_3': probs[3], 'prob_4': probs[4], 'prob_5': probs[5]
+        })

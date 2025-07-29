@@ -38,3 +38,13 @@ def compute_and_cache_test_outputs(test_df):
             'prob_0': probs[0], 'prob_1': probs[1], 'prob_2': probs[2],
             'prob_3': probs[3], 'prob_4': probs[4], 'prob_5': probs[5]
         })
+        
+    results_df = pd.DataFrame(results)
+    results_df.to_csv(CACHE_FILE, index=False)
+    print(f"Saved predictions to {CACHE_FILE}")
+    return results_df
+
+def load_test_outputs():
+    """Loads predictions from cache."""
+    if os.path.exists(CACHE_FILE):
+        return pd.read_csv(CACHE_FILE)

@@ -48,3 +48,5 @@ def load_test_outputs():
     """Loads predictions from cache."""
     if os.path.exists(CACHE_FILE):
         return pd.read_csv(CACHE_FILE)
+    else:
+        raise FileNotFoundError("Cache file not found. Run compute_and_cache_test_outputs first.")

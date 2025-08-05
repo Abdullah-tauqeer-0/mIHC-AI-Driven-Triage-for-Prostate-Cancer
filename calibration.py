@@ -18,3 +18,13 @@ def calibrate_thresholds(calib_df, alpha=0.005):
     """
     thresholds = {}
     
+    # For each predicted grade bucket (the 'gate' uses pred_isup to decide threshold)
+    # Note: The spec says "for each grade k... find risk threshold". 
+    # Usually we condition on the *predicted* grade to set the threshold for that bin.
+    
+    grades = sorted(calib_df['pred_isup'].unique())
+    
+    for k in grades:
+        # Get slides predicted as k
+        subset = calib_df[calib_df['pred_isup'] == k]
+        

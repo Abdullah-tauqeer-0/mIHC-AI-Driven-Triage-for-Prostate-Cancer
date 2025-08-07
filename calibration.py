@@ -28,3 +28,13 @@ def calibrate_thresholds(calib_df, alpha=0.005):
         # Get slides predicted as k
         subset = calib_df[calib_df['pred_isup'] == k]
         
+        if len(subset) == 0:
+            thresholds[k] = 1.0 # Default safe
+            continue
+            
+        # We want to catch clinically significant cases (true_isup >= 2)
+        # that fall into this bucket.
+        # Collect risk scores of positive cases.
+        # Actually, to control the False Negative Rate (miss rate), we look at the 
+        # distribution of risk scores for the *positive* class (Clin Sig).
+        

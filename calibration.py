@@ -38,3 +38,13 @@ def calibrate_thresholds(calib_df, alpha=0.005):
         # Actually, to control the False Negative Rate (miss rate), we look at the 
         # distribution of risk scores for the *positive* class (Clin Sig).
         
+        pos_subset = subset[subset['true_isup'] >= 2]
+        
+        if len(pos_subset) < 5:
+            # Not enough data to calibrate safely, set conservative threshold
+            # If we predict k, and there are almost no actual cancers, maybe we don't need to abstain?
+            # Or we should be very careful. Let's use a default low threshold.
+            thresholds[k] = 0.05 
+            continue
+            
+        risks = pos_subset['risk_clin_sig'].values

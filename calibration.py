@@ -48,3 +48,13 @@ def calibrate_thresholds(calib_df, alpha=0.005):
             continue
             
         risks = pos_subset['risk_clin_sig'].values
+        risks.sort()
+        
+        # We want to miss at most alpha fraction of these.
+        # So we find the quantile alpha.
+        # Any score below this threshold would be auto-reported as "safe" (low risk),
+        # causing a miss. So we set tau such that only alpha fraction are below it.
+        
+        idx = int(np.floor(alpha * len(risks)))
+        tau = risks[idx]
+        

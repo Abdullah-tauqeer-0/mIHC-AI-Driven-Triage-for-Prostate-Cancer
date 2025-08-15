@@ -58,3 +58,6 @@ def calibrate_thresholds(calib_df, alpha=0.005):
         idx = int(np.floor(alpha * len(risks)))
         tau = risks[idx]
         
+        thresholds[k] = tau
+        
+    return thresholds

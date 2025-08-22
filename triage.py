@@ -18,3 +18,13 @@ def apply_grade_aware_gate(outputs_df, thresholds):
         k = int(row['pred_isup'])
         risk = row['risk_clin_sig']
         
+        # Get threshold, default to 1.0 (always abstain) if missing/safe
+        tau = thresholds.get(k, 1.0) 
+        
+        # If the risk is LOW (below threshold), we trust the model -> Auto
+        # Wait, if risk is LOW, it means probability of cancer is LOW.
+        # So if risk < tau, we say "It's safe to report what we found".
+        # If risk > tau, we say "Risk is too high, abstain".
+        
+        if risk < tau:
+            auto_flags.append(1)

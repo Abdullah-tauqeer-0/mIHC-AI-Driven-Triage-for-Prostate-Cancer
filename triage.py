@@ -28,3 +28,9 @@ def apply_grade_aware_gate(outputs_df, thresholds):
         
         if risk < tau:
             auto_flags.append(1)
+            abstain_flags.append(0)
+        else:
+            auto_flags.append(0)
+            abstain_flags.append(1)
+            
+    return auto_flags, abstain_flags

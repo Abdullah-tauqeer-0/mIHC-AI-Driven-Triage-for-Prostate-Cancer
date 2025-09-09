@@ -38,3 +38,13 @@ def compute_metrics(df, auto_flags, abstain_flags):
     # FN Any Triage: True >= 1 AND Pred <= 1 AND Auto=1
     # We assume if Auto=1, we report Pred. If Pred <= 1, we report benign/low risk.
     # If True is cancer, that's a miss.
+    
+    df['auto'] = auto_flags
+    
+    fn_any_triage = len(df[(df['true_isup'] >= 1) & (df['pred_isup'] <= 1) & (df['auto'] == 1)])
+    fn_clin_sig_triage = len(df[(df['true_isup'] >= 2) & (df['pred_isup'] <= 1) & (df['auto'] == 1)])
+    
+    print("\n--- False Negatives ---")
+    print(f"FN Any (No Triage): {fn_any_no_triage}")
+    print(f"FN Any (With Triage): {fn_any_triage}")
+    print(f"Avoided Any FN: {fn_any_no_triage - fn_any_triage}")

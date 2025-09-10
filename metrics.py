@@ -48,3 +48,13 @@ def compute_metrics(df, auto_flags, abstain_flags):
     print(f"FN Any (No Triage): {fn_any_no_triage}")
     print(f"FN Any (With Triage): {fn_any_triage}")
     print(f"Avoided Any FN: {fn_any_no_triage - fn_any_triage}")
+    
+    print(f"FN Clin Sig (No Triage): {fn_clin_sig_no_triage}")
+    print(f"FN Clin Sig (With Triage): {fn_clin_sig_triage}")
+    print(f"Avoided Clin Sig FN: {fn_clin_sig_no_triage - fn_clin_sig_triage}")
+    
+    # 3. IHC Efficiency
+    if abstain_n > 0:
+        avoided_sig = fn_clin_sig_no_triage - fn_clin_sig_triage
+        eff = (avoided_sig / abstain_n) * 100
+        print(f"\nEfficiency: {eff:.2f} Clin Sig errors avoided per 100 abstains")

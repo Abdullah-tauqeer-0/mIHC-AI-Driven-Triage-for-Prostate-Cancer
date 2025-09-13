@@ -58,3 +58,13 @@ def compute_metrics(df, auto_flags, abstain_flags):
         avoided_sig = fn_clin_sig_no_triage - fn_clin_sig_triage
         eff = (avoided_sig / abstain_n) * 100
         print(f"\nEfficiency: {eff:.2f} Clin Sig errors avoided per 100 abstains")
+    
+    # 4. Sensitivity
+    n_sig = len(df[df['true_isup'] >= 2])
+    sens_no_triage = ((n_sig - fn_clin_sig_no_triage) / n_sig) * 100
+    sens_triage = ((n_sig - fn_clin_sig_triage) / n_sig) * 100
+    
+    print(f"\nSensitivity (Clin Sig): {sens_no_triage:.1f}% -> {sens_triage:.1f}%")
+
+    return {
+        "auto_pct": auto_pct,

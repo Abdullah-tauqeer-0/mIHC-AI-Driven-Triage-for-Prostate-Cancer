@@ -68,3 +68,6 @@ def compute_metrics(df, auto_flags, abstain_flags):
 
     return {
         "auto_pct": auto_pct,
+        "abstain_pct": abstain_pct,
+        "fn_clin_sig_triage": fn_clin_sig_triage
+    }

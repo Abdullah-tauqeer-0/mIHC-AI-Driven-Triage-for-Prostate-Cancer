@@ -8,3 +8,13 @@ import os
 def main():
     print("Starting MIHC Project Pipeline...")
     
+    # 1. Load Data
+    print("Loading Metadata...")
+    full_df = load_panda_metadata()
+    test_df = get_test_split(full_df)
+    
+    # 2. Inference
+    # Check if cached
+    try:
+        results_df = load_test_outputs()
+        print("Loaded cached predictions.")

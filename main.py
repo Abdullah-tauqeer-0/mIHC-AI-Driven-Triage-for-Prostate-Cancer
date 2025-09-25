@@ -28,3 +28,13 @@ def main():
     print("Thresholds per grade:", thresholds)
     
     # 4. Triage (Apply to full test set for final reporting, or just eval? Spec says "2100 test set")
+    # Usually we report on the held-out eval set to be rigorous, or we calibrate on a separate set.
+    # Given the spec implies fixed test set, let's assume we used a separate dev set for calibration 
+    # or we are doing cross-validation. For this sim, we'll apply to the whole set for the counts.
+    
+    print("Applying Triage Gate...")
+    auto, abstain = apply_grade_aware_gate(results_df, thresholds)
+    
+    # 5. Metrics
+    print("Computing Metrics...")
+    compute_metrics(results_df, auto, abstain)

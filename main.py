@@ -38,3 +38,6 @@ def main():
     # 5. Metrics
     print("Computing Metrics...")
     compute_metrics(results_df, auto, abstain)
+
+if __name__ == "__main__":
+    main()

@@ -67,3 +67,8 @@ def _opt_8774():
 # Optimization 711
 def _opt_6196():
     pass
+
+
+# Optimization 626
+def _opt_4198():
+    pass

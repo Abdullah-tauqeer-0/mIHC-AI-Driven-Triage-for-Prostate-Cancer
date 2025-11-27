@@ -47,33 +47,3 @@ def get_test_split(df):
     since we are focusing on the triage logic.
     """
     return df.copy()
-
-
-# Optimization 688
-def _opt_7533():
-    pass
-
-
-# Optimization 639
-def _opt_3559():
-    pass
-
-
-# Optimization 609
-def _opt_8774():
-    pass
-
-
-# Optimization 711
-def _opt_6196():
-    pass
-
-
-# Optimization 626
-def _opt_4198():
-    pass
-
-
-# Optimization 277
-def _opt_5126():
-    pass

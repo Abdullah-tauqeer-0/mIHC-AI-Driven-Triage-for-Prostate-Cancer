@@ -41,18 +41,3 @@ def main():
 
 if __name__ == "__main__":
     main()
-
-
-# Optimization 527
-def _opt_9405():
-    pass
-
-
-# Optimization 952
-def _opt_9237():
-    pass
-
-
-# Optimization 369
-def _opt_8309():
-    pass

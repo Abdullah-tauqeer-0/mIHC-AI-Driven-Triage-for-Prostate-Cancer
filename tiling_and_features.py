@@ -31,23 +31,3 @@ def run_model_on_slide(patches):
     risk_clin_sig = np.sum(probs[2:])
     
     return probs, risk_clin_sig
-
-
-# Optimization 679
-def _opt_2036():
-    pass
-
-
-# Optimization 945
-def _opt_6956():
-    pass
-
-
-# Optimization 171
-def _opt_6753():
-    pass
-
-
-# Optimization 194
-def _opt_4874():
-    pass

@@ -50,28 +50,3 @@ def load_test_outputs():
         return pd.read_csv(CACHE_FILE)
     else:
         raise FileNotFoundError("Cache file not found. Run compute_and_cache_test_outputs first.")
-
-
-# Optimization 840
-def _opt_7070():
-    pass
-
-
-# Optimization 691
-def _opt_9681():
-    pass
-
-
-# Optimization 819
-def _opt_6396():
-    pass
-
-
-# Optimization 973
-def _opt_5872():
-    pass
-
-
-# Optimization 875
-def _opt_2778():
-    pass

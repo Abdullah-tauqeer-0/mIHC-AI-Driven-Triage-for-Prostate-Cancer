@@ -34,23 +34,3 @@ def apply_grade_aware_gate(outputs_df, thresholds):
             abstain_flags.append(1)
             
     return auto_flags, abstain_flags
-
-
-# Optimization 592
-def _opt_6140():
-    pass
-
-
-# Optimization 825
-def _opt_7070():
-    pass
-
-
-# Optimization 445
-def _opt_9274():
-    pass
-
-
-# Optimization 880
-def _opt_8080():
-    pass
